@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Escena en A-Frame: Bosque, Montañas, Choza y Río</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene>
+
+      <!-- ================= ASSETS ================= -->
+      <a-assets>
+        <!-- Video de agua para el río -->
+        <video id="agua" autoplay loop="true" src="https://cdn.glitch.global/36a2db8a-dfc4-4382-a6aa-0d01db063ea6/water.mp4?v=1668356793473"></video>
+
+        <!-- Sonido ambiental de río -->
+        <audio id="sonido-rio" src="https://cdn.glitch.global/f75a84e2-df1a-42a1-a0a2-fb942652c69e/river.mp3?v=1693333307217"></audio>
+      </a-assets>
+
+      <!-- ================= ENTORNO ================= -->
+      <!-- Suelo -->
+      <a-plane position="0 0 0" rotation="-90 0 0" width="100" height="100" color="#3B873E"></a-plane>
+
+      <!-- Cielo -->
+      <a-sky color="#88CCFF"></a-sky>
+
+      <!-- Montañas -->
+      <a-cone position="-20 5 -50" radius-bottom="15" height="20" color="#808080"></a-cone>
+      <a-cone position="0 7 -60" radius-bottom="20" height="25" color="#707070"></a-cone>
+      <a-cone position="20 6 -55" radius-bottom="18" height="22" color="#606060"></a-cone>
+
+      <!-- ================= RÍO ================= -->
+      <a-plane src="#agua" position="0 0.01 -10" rotation="-90 0 0" width="3" height="50" repeat="5 5"></a-plane>
+
+      <!-- Sonido del río -->
+      <a-sound src="#sonido-rio" autoplay="true" loop="true" positional="true" position="0 1 -10" volume="0.8"></a-sound>
+
+      <!-- ================= ÁRBOLES ================= -->
+      <!-- Árbol 1 -->
+      <a-cylinder position="0 1 -5" radius="0.2" height="2" color="#8B4513"></a-cylinder>
+      <a-cone position="0 2.5 -5" radius-bottom="1" height="2" color="#228B22"></a-cone>
+
+      <!-- Árbol 2 -->
+      <a-cylinder position="3 1 -6" radius="0.2" height="2" color="#8B4513"></a-cylinder>
+      <a-cone position="3 2.5 -6" radius-bottom="1" height="2" color="#228B22"></a-cone>
+
+      <!-- Árbol 3 -->
+      <a-cylinder position="-4 1 -7" radius="0.2" height="2" color="#8B4513"></a-cylinder>
+      <a-cone position="-4 2.5 -7" radius-bottom="1" height="2" color="#228B22"></a-cone>
+
+      <!-- Árboles extra -->
+      <a-cylinder position="-2 1 -12" radius="0.2" height="2" color="#8B4513"></a-cylinder>
+      <a-cone position="-2 2.5 -12" radius-bottom="1" height="2" color="#228B22"></a-cone>
+
+      <a-cylinder position="2 1 -13" radius="0.2" height="2" color="#8B4513"></a-cylinder>
+      <a-cone position="2 2.5 -13" radius-bottom="1" height="2" color="#228B22"></a-cone>
+
+      <!-- ================= CHOZA ================= -->
+      <!-- Base de la choza -->
+      <a-box position="5 0.5 -10" width="2" height="1" depth="2" color="#8B5A2B"></a-box>
+      <!-- Techo de la choza -->
+      <a-cone position="5 1.5 -10" radius-bottom="1.5" height="1" color="#654321"></a-cone>
+
+      <!-- ================= CÁMARA ================= -->
+      <a-entity camera wasd-controls look-controls position="0 1.6 0"></a-entity>
+
+    </a-scene>
+  </body>
+</html>
